@@ -1,0 +1,36 @@
+import type { Context } from 'hono'
+
+export function success(c: Context, data: any = null, status?: number) {
+  if (status && status !== 200) {
+    return c.json({ code: status, data, message: 'success' }, status as any)
+  }
+  return c.json({ code: 200, data, message: 'success' })
+}
+
+export function created(c: Context, data: any = null) {
+  return c.json({ code: 201, data, message: 'created' }, 201)
+}
+
+export function badRequest(c: Context, message = 'bad request') {
+  return c.json({ code: 400, message }, 400)
+}
+
+export function notFound(c: Context, message = 'not found') {
+  return c.json({ code: 404, message }, 404)
+}
+
+export function serverError(c: Context, message = 'internal error') {
+  return c.json({ code: 500, message }, 500)
+}
+
+export function unauthorized(c: Context, message = 'unauthorized') {
+  return c.json({ code: 401, message }, 401)
+}
+
+export function forbidden(c: Context, message = 'forbidden') {
+  return c.json({ code: 403, message }, 403)
+}
+
+export function now() {
+  return new Date().toISOString()
+}
